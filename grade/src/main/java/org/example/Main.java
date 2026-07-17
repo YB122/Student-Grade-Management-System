@@ -2,13 +2,6 @@ package org.example;
 import java.util.*;
 public class Main {
 
-  public class student(){
-    public String name;
-    public double avg;
-    public int[] grade = new int[3];
-    public char letter;
-  }
-
   // function calculate average
   static float avrg(int[] arr){
     float avg =0.0f;
@@ -46,6 +39,7 @@ public class Main {
       System.out.print(grade[i][0] + "   | ");
       System.out.print(grade[i][1] + "   | ");
       System.out.print(grade[i][2]);
+      System.out.println();
     }
     System.out.println();
   }
@@ -63,7 +57,7 @@ public class Main {
 
   static void printAllStudents(char[] letters,  String[] names){
     for (int i = 0; i < letters.length; i++) {
-      System.out.println("Student number 1 name: "+names[i]+" add his grade letter: "+letters[i]);
+      System.out.println("Student number "+ i+" name: "+names[i]+" add his grade letter: "+letters[i]);
     }
   }
 
@@ -157,7 +151,8 @@ public class Main {
       System.out.println("4. Count Passed Students");
       System.out.println("5. Show highest grade in each subject");
       System.out.println("6. Show All Students letter grade");
-      System.out.println("7. exit");
+      System.out.println("0. exit");
+      condition = scanner.nextByte();
       switch (condition) {
         case 1:
           printAllStudents(names);
@@ -166,6 +161,7 @@ public class Main {
           printAllStudents(names, grade);
           break;
         case 3:
+          scanner.nextLine();
           System.out.println("Enter student name: ");
           String student = scanner.nextLine();
           getStudentData(names, letterGrade, grade, student);
@@ -175,6 +171,7 @@ public class Main {
           break;
         case 5:
           highest(names, grade, numberOfSubjects);
+          break;
         case 6:
           printAllStudents(letterGrade, names);
           break;
